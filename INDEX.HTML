@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JBD Mussili – Comércio e Serviços, Lda. Comércio, prestação de serviços e soluções de economia circular em Angola.">
+  <meta name="theme-color" content="#102b46">
+  <title>JBD Mussili | Comércio e Serviços</title>
+  <style>
+    :root {
+      --navy: #102b46;
+      --blue: #1769aa;
+      --blue-light: #eaf3fa;
+      --gold: #bd8a45;
+      --green: #39845e;
+      --ink: #243444;
+      --muted: #647484;
+      --paper: #f7f9fb;
+      --white: #fff;
+      --line: #e3e9ef;
+      --shadow: 0 18px 45px rgba(16,43,70,.10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); line-height: 1.65; background: var(--white); }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .topline { background: var(--navy); color: #dce8f2; font-size: 13px; padding: 8px 0; }
+    .topline .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; color: var(--navy); letter-spacing: .3px; }
+    .brand-mark { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px 3px 12px 3px; background: var(--navy); color: white; font-size: 19px; border-bottom: 4px solid var(--gold); }
+    .brand small { display: block; color: var(--muted); font-size: 10px; letter-spacing: 1.5px; font-weight: 700; }
+    .navlinks { display: flex; align-items: center; gap: 26px; font-size: 14px; font-weight: 700; color: #43576a; }
+    .navlinks a:hover { color: var(--blue); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 20px; border-radius: 6px; background: var(--gold); color: #fff; font-weight: 700; border: 0; cursor: pointer; transition: .2s; }
+    .btn:hover { transform: translateY(-2px); filter: brightness(.96); }
+    .btn.blue { background: var(--blue); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: white; padding: 9px 12px; border-radius: 6px; font-size: 20px; }
+    .hero { position: relative; overflow: hidden; background: linear-gradient(115deg, rgba(12,35,57,.96), rgba(16,64,94,.88)), radial-gradient(circle at 80% 20%, #4e8a9d, #102b46); color: white; padding: 100px 0 105px; }
+    .hero:after { content: ""; position: absolute; width: 470px; height: 470px; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; right: -100px; top: -190px; box-shadow: 0 0 0 45px rgba(255,255,255,.025), 0 0 0 95px rgba(255,255,255,.02); }
+    .hero-content { position: relative; z-index: 1; max-width: 720px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 2px; font-size: 12px; font-weight: 800; color: #e3bd82; }
+    h1 { font-size: clamp(38px, 6vw, 62px); line-height: 1.08; margin: 18px 0; letter-spacing: -1.8px; }
+    .hero p { color: #d8e4ed; font-size: 18px; max-width: 650px; margin-bottom: 30px; }
+    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; }
+    .btn.outline { background: transparent; border: 1px solid rgba(255,255,255,.55); }
+    section { padding: 82px 0; }
+    .section-head { max-width: 700px; margin-bottom: 38px; }
+    .section-head h2 { color: var(--navy); font-size: clamp(28px, 4vw, 39px); line-height: 1.2; margin: 10px 0 13px; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .eyebrow.dark { color: var(--blue); }
+    .about-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 55px; align-items: center; }
+    .about-copy p { color: var(--muted); }
+    .values { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-top: 26px; }
+    .value { padding: 15px; background: var(--paper); border-left: 3px solid var(--gold); font-weight: 700; color: var(--navy); }
+    .visual-panel { min-height: 370px; border-radius: 14px; background: linear-gradient(145deg, #eaf3fa, #dce9e8); padding: 30px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .visual-panel:before { content: "JBD"; position: absolute; right: -15px; bottom: -70px; font-size: 190px; line-height: 1; font-weight: 900; color: rgba(16,43,70,.06); }
+    .panel-icon { width: 62px; height: 62px; border-radius: 15px; background: var(--navy); color: white; display: grid; place-items: center; font-size: 28px; }
+    .visual-panel h3 { color: var(--navy); font-size: 27px; max-width: 290px; line-height: 1.2; }
+    .visual-panel p { color: var(--muted); max-width: 300px; }
+    .services { background: var(--paper); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { background: white; border: 1px solid var(--line); border-radius: 10px; padding: 27px; transition: .2s; }
+    .card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .card-icon { width: 50px; height: 50px; display: grid; place-items: center; border-radius: 10px; background: var(--blue-light); font-size: 24px; margin-bottom: 18px; }
+    .card h3 { color: var(--navy); margin: 0 0 9px; font-size: 19px; }
+    .card p { color: var(--muted); margin: 0; font-size: 14px; }
+    .circular { background: #f0f6f2; }
+    .circular-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: center; }
+    .circular-art { min-height: 350px; background: linear-gradient(145deg, #1f654c, #123e36); border-radius: 14px; padding: 30px; color: white; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+    .circular-art:after { content: "↻"; position: absolute; right: -15px; bottom: -100px; font-size: 300px; line-height: 1; color: rgba(255,255,255,.09); }
+    .circular-art h3 { font-size: 31px; line-height: 1.15; max-width: 300px; }
+    .circular-art p { color: #d6e8df; max-width: 300px; }
+    .circular-copy h2 { color: var(--navy); font-size: 35px; line-height: 1.2; }
+    .circular-copy p { color: var(--muted); }
+    .steps { display: grid; gap: 13px; margin-top: 24px; }
+    .step { display: flex; gap: 14px; align-items: flex-start; }
+    .step-num { flex: 0 0 32px; height: 32px; border-radius: 50%; background: #dcece2; color: #276448; display: grid; place-items: center; font-weight: 800; }
+    .step strong { color: var(--navy); display: block; }
+    .step span { color: var(--muted); font-size: 14px; }
+    .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .why { border-top: 3px solid var(--gold); padding: 19px 16px; background: white; box-shadow: 0 8px 25px rgba(16,43,70,.05); }
+    .why strong { display: block; color: var(--navy); margin-bottom: 5px; }
+    .why span { color: var(--muted); font-size: 13px; }
+    .contact { background: var(--navy); color: white; }
+    .contact .section-head h2 { color: white; }
+    .contact .section-head p { color: #c8d5df; }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; }
+    .contact-details { display: grid; gap: 20px; }
+    .contact-item { display: flex; gap: 14px; align-items: flex-start; }
+    .contact-item .symbol { width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center; background: rgba(255,255,255,.1); color: #e3bd82; }
+    .contact-item strong { display: block; margin-bottom: 2px; }
+    .contact-item span, .contact-item a { color: #c8d5df; font-size: 14px; }
+    .contact-box { background: white; color: var(--ink); border-radius: 12px; padding: 28px; }
+    .contact-box h3 { margin-top: 0; color: var(--navy); }
+    .contact-box p { color: var(--muted); }
+    footer { background: #0b2034; color: #bdcbd7; padding: 24px 0; font-size: 13px; }
+    footer .container { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 800px) {
+      .navlinks { display: none; position: absolute; top: 78px; left: 0; right: 0; padding: 20px; background: white; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .navlinks.open { display: flex; }
+      .menu-btn { display: block; }
+      .nav-cta { display: none; }
+      .about-grid, .circular-grid, .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      section { padding: 62px 0; }
+      .hero { padding: 76px 0 82px; }
+    }
+    @media (max-width: 520px) {
+      .cards, .why-grid, .values { grid-template-columns: 1fr; }
+      .topline .container { justify-content: center; }
+      .hero p { font-size: 16px; }
+      .container { width: min(100% - 30px, 1120px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline">
+    <div class="container">
+      <span>Huambo, Angola</span>
+      <span>jbdmussili@gmail.com&nbsp;&nbsp; | &nbsp;&nbsp;+244 936 171 796</span>
+    </div>
+  </div>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="brand" href="#inicio" aria-label="JBD Mussili - página inicial">
+          <span class="brand-mark">JBD</span>
+          <span>JBD MUSSILI<small>COMÉRCIO &amp; SERVIÇOS</small></span>
+        </a>
+        <div class="navlinks" id="navlinks">
+          <a href="#inicio">Início</a><a href="#empresa">A Empresa</a><a href="#servicos">Serviços</a><a href="#circular">Economia Circular</a><a href="#contactos">Contactos</a>
+        </div>
+        <a class="btn nav-cta" href="#contactos">Fale connosco</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Soluções que criam valor</div>
+          <h1>Comércio e serviços com confiança, compromisso e inovação.</h1>
+          <p>Apoiamos instituições, empresas e particulares com fornecimento de bens, prestação de serviços e iniciativas que promovem o aproveitamento responsável dos recursos.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#servicos">Conheça as nossas soluções</a>
+            <a class="btn outline" href="#contactos">Entre em contacto</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="empresa">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <div class="eyebrow dark">Quem somos</div>
+          <div class="section-head">
+            <h2>Uma empresa orientada para soluções e resultados.</h2>
+            <p>A JBD Mussili – Comércio e Serviços (SU), Lda. é uma empresa angolana que desenvolve actividades comerciais e de prestação de serviços, procurando responder de forma prática e eficiente às necessidades dos seus clientes.</p>
+          </div>
+          <p>Actuamos com foco na qualidade do fornecimento, na responsabilidade, na transparência e na construção de relações comerciais duradouras. A nossa actividade integra também iniciativas de economia circular, através da recolha, valorização e comercialização de resíduos plásticos.</p>
+          <div class="values">
+            <div class="value">Confiança</div><div class="value">Qualidade</div>
+            <div class="value">Compromisso</div><div class="value">Sustentabilidade</div>
+          </div>
+        </div>
+        <div class="visual-panel">
+          <div class="panel-icon">◆</div>
+          <div>
+            <h3>Onde a confiança se transforma em valor.</h3>
+            <p>Compromisso em cada fornecimento, serviço e parceria.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="servicos">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow dark">O que fazemos</div>
+          <h2>Soluções para diferentes necessidades.</h2>
+          <p>Uma oferta diversificada de produtos e serviços, com atenção às necessidades específicas de cada cliente.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="card-icon">▦</div><h3>Comércio e fornecimento</h3><p>Compra e venda de bens e fornecimento de materiais e consumíveis, incluindo materiais de escritório.</p></article>
+          <article class="card"><div class="card-icon">✦</div><h3>Serviços de limpeza</h3><p>Soluções de limpeza e apoio à manutenção de espaços, com foco na organização e qualidade do serviço.</p></article>
+          <article class="card"><div class="card-icon">▤</div><h3>Soluções gráficas</h3><p>Serviços e materiais de apoio gráfico, de acordo com as necessidades de comunicação dos clientes.</p></article>
+          <article class="card"><div class="card-icon">♻</div><h3>Valorização de plásticos</h3><p>Recolha, separação, preparação e comercialização de resíduos plásticos para reutilização e reciclagem.</p></article>
+          <article class="card"><div class="card-icon">◎</div><h3>Atendimento institucional</h3><p>Resposta a necessidades de entidades públicas, empresas e outros clientes, com responsabilidade e transparência.</p></article>
+          <article class="card"><div class="card-icon">＋</div><h3>Serviços complementares</h3><p>Actividades comerciais e serviços complementares enquadrados no objecto social da empresa.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="circular" id="circular">
+      <div class="container circular-grid">
+        <div class="circular-art">
+          <div class="eyebrow">Compromisso ambiental</div>
+          <div><h3>Resíduos que ganham uma nova oportunidade.</h3><p>Transformamos materiais descartados em recursos com potencial de reutilização e reciclagem.</p></div>
+        </div>
+        <div class="circular-copy">
+          <div class="eyebrow dark">Economia circular</div>
+          <h2>Valorizar resíduos. Promover um futuro mais sustentável.</h2>
+          <p>A JBD Mussili desenvolve uma actividade enquadrada na economia circular, centrada na recolha e valorização de garrafas e outros resíduos plásticos. Os materiais são seleccionados, preparados e comercializados por peso, tendo como destino operadores e compradores que os encaminham para reutilização ou reciclagem.</p>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div><strong>Recolha</strong><span>Identificação e recolha de resíduos plásticos em pontos onde se acumulam.</span></div></div>
+            <div class="step"><div class="step-num">2</div><div><strong>Preparação e valorização</strong><span>Separação e preparação dos materiais para facilitar o seu encaminhamento.</span></div></div>
+            <div class="step"><div class="step-num">3</div><div><strong>Comercialização</strong><span>Pesagem e venda dos materiais a interessados na sua reutilização ou reciclagem.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow dark">A nossa proposta de valor</div>
+          <h2>Mais do que fornecer: criar valor em cada relação.</h2>
+          <p>Trabalhamos para estabelecer parcerias sólidas e entregar soluções úteis, responsáveis e ajustadas à realidade dos nossos clientes.</p>
+        </div>
+        <div class="why-grid">
+          <div class="why"><strong>Versatilidade</strong><span>Diversidade de produtos e serviços num único parceiro.</span></div>
+          <div class="why"><strong>Proximidade</strong><span>Atenção às necessidades e especificidades de cada cliente.</span></div>
+          <div class="why"><strong>Responsabilidade</strong><span>Relações comerciais assentes na transparência e no compromisso.</span></div>
+          <div class="why"><strong>Impacto positivo</strong><span>Contributo para a valorização de resíduos e a economia circular.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contactos">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Estamos disponíveis</div>
+          <h2>Vamos criar valor em conjunto?</h2>
+          <p>Entre em contacto connosco para apresentar a sua necessidade, solicitar informações ou explorar oportunidades de parceria.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-details">
+            <div class="contact-item"><div class="symbol">⌖</div><div><strong>Localização</strong><span>Cidade Alta, Rua dos Ministros, próximo à Faculdade de Economia, Huambo – Angola.</span></div></div>
+            <div class="contact-item"><div class="symbol">✉</div><div><strong>Email</strong><a href="mailto:jbdmussili@gmail.com">jbdmussili@gmail.com</a></div></div>
+            <div class="contact-item"><div class="symbol">☎</div><div><strong>Telefone</strong><a href="tel:+244936171796">+244 936 171 796</a></div></div>
+          </div>
+          <div class="contact-box">
+            <h3>Fale directamente connosco</h3>
+            <p>Estamos disponíveis para conversar sobre fornecimentos, prestação de serviços e parcerias na área da economia circular.</p>
+            <a class="btn blue" href="https://wa.me/244936171796?text=Sauda%C3%A7%C3%B5es%2C%20gostaria%20de%20obter%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20servi%C3%A7os%20da%20JBD%20Mussili." target="_blank" rel="noopener">Contactar pelo WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year"></span> JBD Mussili – Comércio e Serviços (SU), Lda. Todos os direitos reservados.</span>
+      <span>Onde a confiança se transforma em valor e o compromisso em resultados.</span>
+    </div>
+  </footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navlinks = document.getElementById('navlinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navlinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navlinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
